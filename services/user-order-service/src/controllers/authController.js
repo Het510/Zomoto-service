@@ -25,7 +25,7 @@ const register = async (req, res) => {
             );
 
 
-        if (existingUser.row.length > 0) {
+        if (existingUser.rows.length > 0) {
             return res.status(409).json({
                 message: "Email alreadym registered"
             });
@@ -89,7 +89,7 @@ const login = async (
             [email]
         );
 
-        if (result.row.length === 0) {
+        if (result.rows.length === 0) {
             return res.status(401).json({
                 message: "Invalid email or password"
             });

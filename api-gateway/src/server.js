@@ -18,12 +18,14 @@ app.get("/health", (req, res) => {
   });
 });
 
+
 // User + Auth Service
 app.use(
   "/api/auth",
   createProxyMiddleware({
     target: process.env.USER_ORDER_SERVICE_URL,
-    changeOrigin: true
+    changeOrigin: true,
+    pathRewrite: (path) => `/api/auth${path}`
   })
 );
 
@@ -32,7 +34,8 @@ app.use(
   "/api/orders",
   createProxyMiddleware({
     target: process.env.USER_ORDER_SERVICE_URL,
-    changeOrigin: true
+    changeOrigin: true,
+    pathRewrite: (path) => `/api/orders${path}`
   })
 );
 
@@ -41,7 +44,8 @@ app.use(
   "/api/restaurants",
   createProxyMiddleware({
     target: process.env.RESTAURANT_SERVICE_URL,
-    changeOrigin: true
+    changeOrigin: true,
+    pathRewrite: (path) => `/api/restaurants${path}`
   })
 );
 

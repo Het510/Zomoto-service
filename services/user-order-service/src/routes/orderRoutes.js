@@ -19,6 +19,6 @@ router.get("/", getOrders);
 
 router.get("/:id", getOrderById);
 
-router.get("/:id/cancel", cancelOrder);
+router.patch("/:id/cancel", cancelOrder);
 
 module.exports = router;
