@@ -1,4 +1,4 @@
-# 🍔 Zomato Microservices Backend
+# Zomato Microservices Backend
 
 A food delivery backend built using **Node.js, Express.js, and Microservices Architecture**. The project consists of an API Gateway and three independent backend services for user authentication, order management, restaurant management, and rider operations.
 
