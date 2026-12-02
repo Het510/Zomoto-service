@@ -485,6 +485,26 @@ Authorization: Bearer YOUR_JWT_TOKEN
 | POST | `/api/restaurants/:restaurantId/foods` | Add food |
 | GET | `/api/restaurants/:restaurantId/foods` | Get restaurant food |
 
+### Riders
+
+The Rider Service runs directly on port `5003`. All rider routes require a JWT from the User & Order Service login response.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/riders/register` | Register or update the logged-in rider |
+| GET | `/api/riders/me` | Get rider profile |
+| PATCH | `/api/riders/status` | Set rider status to `ONLINE` or `OFFLINE` |
+| GET | `/api/riders/orders/available` | Get available waiting orders |
+| POST | `/api/riders/orders/:orderId/accept` | Accept an available order |
+| PATCH | `/api/riders/orders/:orderId/complete` | Mark an assigned order as delivered |
+
+Send the token in the request header:
+
+```text
+Authorization: Bearer YOUR_JWT_TOKEN
+Content-Type: application/json
+```
+
 ---
 
 ## ❤️ Health Checks
