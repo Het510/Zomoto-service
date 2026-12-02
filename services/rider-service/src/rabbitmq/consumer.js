@@ -6,8 +6,15 @@ const startConsumer = () => {
   const channel = getChannel();
   if (!channel) throw new Error("RabbitMQ channel is not ready");
 
+  console.log("Waiting for RabbitMQ messages...");
+
   channel.consume(QUEUE, async (message) => {
     if (!message) return;
+
+    console.log(
+      "MESSAGE RECEIVED:",
+      message.content.toString()
+    );
 
     try {
       const event = JSON.parse(message.content.toString());

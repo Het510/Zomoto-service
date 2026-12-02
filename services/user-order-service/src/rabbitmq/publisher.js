@@ -12,6 +12,7 @@ const publishOrderEvent = (event) => {
         );
     }
 
+
     channel.sendToQueue(
         QUEUE,
         Buffer.from(
@@ -21,6 +22,8 @@ const publishOrderEvent = (event) => {
             persistent: true
         }
     );
+    console.log("Event sent:", event);
+    console.log("Queue:", QUEUE);
 
     console.log(
         "RabbitMQ event published:",
